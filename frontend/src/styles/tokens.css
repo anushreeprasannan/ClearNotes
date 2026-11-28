@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light;
+  --color-canvas: #f7f6f2;
+  --color-surface: #fcfbf8;
+  --color-navy: #183b63;
+  --color-steel: #315c85;
+  --color-text: #26384a;
+  --color-muted: #687684;
+  --color-border: #e4e2dc;
+  --color-blue-soft: #eaf0f5;
+  --color-gold: #a47b3d;
+  --color-gold-soft: #f2ecdf;
+
+  --font-body: "Aptos", "Segoe UI", sans-serif;
+  --font-heading: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
+}
