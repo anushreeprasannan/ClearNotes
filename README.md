@@ -26,7 +26,8 @@ An AI-powered research paper intelligence platform designed to help users unders
 
 ## Project Structure
 
-- frontend/ - React application
+- frontend/ - React application
+
 - backend/ - Python backend
 
 ## Development Status
