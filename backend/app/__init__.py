@@ -1,0 +1,1 @@
+"""ClearNotes backend application package."""
