@@ -2,6 +2,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.pdf_extraction import extract_pdf_text
+from app.research_structure import detect_research_structure
 from app.text_preprocessing import preprocess_extracted_pages
 
 MAX_UPLOAD_SIZE = 20 * 1024 * 1024  # 20 MB
@@ -73,7 +74,10 @@ async def extract_uploaded_pdf(file: UploadFile = File(...)):
             detail="No extractable text was found in the PDF.",
         )
 
+    research_structure = detect_research_structure(processed_extraction["pages"])
+
     return {
         "filename": filename,
         **processed_extraction,
+        "research_structure": research_structure,
     }
