@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import String, Uuid
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.db.types import UTCDateTime, utc_now
@@ -39,4 +39,8 @@ class User(Base):
         nullable=False,
         default=utc_now,
         onupdate=utc_now,
+    )
+
+    papers: Mapped[list["Paper"]] = relationship(
+        back_populates="user", passive_deletes="all"
     )

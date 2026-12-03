@@ -3,7 +3,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import CheckConstraint, ForeignKey, Index, String, Uuid
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.db.types import UTCDateTime, utc_now
@@ -37,4 +37,8 @@ class GuestSession(Base):
     )
     claimed_at: Mapped[datetime | None] = mapped_column(
         UTCDateTime(), nullable=True
+    )
+
+    papers: Mapped[list["Paper"]] = relationship(
+        back_populates="guest_session", passive_deletes="all"
     )
