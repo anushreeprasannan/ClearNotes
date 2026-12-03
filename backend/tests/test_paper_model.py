@@ -143,6 +143,15 @@ class PaperModelTests(unittest.IsolatedAsyncioTestCase):
             result = await connection.execute(text("PRAGMA foreign_keys"))
         self.assertEqual(result.scalar_one(), 1)
 
+    async def test_temporary_database_contains_registered_tables(self):
+        async with self.engine.connect() as connection:
+            table_names = await connection.run_sync(
+                lambda sync_connection: inspect(sync_connection).get_table_names()
+            )
+        self.assertEqual(
+            set(table_names), {"users", "guest_sessions", "papers", "paper_pages"}
+        )
+
     async def test_uuid_and_utc_timestamps_round_trip(self):
         timestamp = datetime(
             2025, 4, 3, 12, 30, tzinfo=timezone(timedelta(hours=5, minutes=30))

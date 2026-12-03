@@ -80,3 +80,8 @@ class Paper(Base):
     guest_session: Mapped["GuestSession | None"] = relationship(
         back_populates="papers", passive_deletes="all"
     )
+    pages: Mapped[list["PaperPage"]] = relationship(
+        back_populates="paper",
+        passive_deletes="all",
+        order_by="PaperPage.page_number",
+    )
