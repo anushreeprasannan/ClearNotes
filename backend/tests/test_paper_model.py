@@ -149,7 +149,8 @@ class PaperModelTests(unittest.IsolatedAsyncioTestCase):
                 lambda sync_connection: inspect(sync_connection).get_table_names()
             )
         self.assertEqual(
-            set(table_names), {"users", "guest_sessions", "papers", "paper_pages"}
+            set(table_names),
+            {"users", "auth_sessions", "guest_sessions", "papers", "paper_pages"},
         )
 
     async def test_uuid_and_utc_timestamps_round_trip(self):

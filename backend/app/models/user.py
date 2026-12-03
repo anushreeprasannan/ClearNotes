@@ -44,3 +44,6 @@ class User(Base):
     papers: Mapped[list["Paper"]] = relationship(
         back_populates="user", passive_deletes="all"
     )
+    auth_sessions: Mapped[list["AuthSession"]] = relationship(
+        back_populates="user", passive_deletes="all"
+    )
