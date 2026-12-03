@@ -12,3 +12,5 @@ dist/
 
 # Editor settings
 .vscode/
+# Application runtime data (local database and uploaded PDFs)
+backend/storage/
