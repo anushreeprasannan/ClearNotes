@@ -1,6 +1,20 @@
-from fastapi import FastAPI, File, HTTPException, UploadFile, status
+from fastapi import (
+    Cookie,
+    Depends,
+    FastAPI,
+    File,
+    HTTPException,
+    Response,
+    UploadFile,
+    status,
+)
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import GUEST_SESSION_COOKIE_NAME, settings
+from app.db.session import get_db
+from app.guest_sessions import create_guest_session, get_valid_guest_session
+from app.models import GuestSession
 from app.pdf_extraction import extract_pdf_text
 from app.research_structure import detect_research_structure
 from app.text_preprocessing import preprocess_extracted_pages
@@ -16,6 +30,7 @@ app.add_middleware(
     allow_origins=["http://localhost:5173"],
     allow_methods=["*"],
     allow_headers=["*"],
+    allow_credentials=True,
 )
 
 
@@ -25,6 +40,55 @@ def health_check():
     return {
         "status": "success",
         "message": "ClearNotes backend is running.",
+    }
+
+
+@app.post("/api/guest-session")
+async def bootstrap_guest_session(
+    response: Response,
+    guest_token: str | None = Cookie(
+        default=None,
+        alias=GUEST_SESSION_COOKIE_NAME,
+    ),
+    db: AsyncSession = Depends(get_db),
+):
+    """Reuse a valid guest session or create one and set its secure cookie."""
+    guest_session: GuestSession | None = None
+    if guest_token is not None:
+        try:
+            guest_session = await get_valid_guest_session(db, guest_token)
+        except ValueError:
+            # Malformed cookies are treated like missing sessions.
+            guest_session = None
+
+    if guest_session is None:
+        guest_session, raw_token = await create_guest_session(db)
+        try:
+            await db.commit()
+        except Exception as error:
+            try:
+                await db.rollback()
+            except Exception:
+                # Keep the response generic; never expose database internals.
+                pass
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Could not create a guest session.",
+            ) from error
+
+        response.set_cookie(
+            key=GUEST_SESSION_COOKIE_NAME,
+            value=raw_token,
+            expires=guest_session.expires_at,
+            httponly=True,
+            secure=settings.guest_cookie_secure,
+            samesite="lax",
+            path="/",
+        )
+
+    return {
+        "status": "active",
+        "expires_at": guest_session.expires_at.isoformat(),
     }
 
 
