@@ -27,11 +27,11 @@ a {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #9bb5cb;
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
 ::selection {
   color: var(--color-navy);
-  background: var(--color-blue-soft);
+  background: var(--color-navy-soft);
 }

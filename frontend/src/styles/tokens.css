@@ -1,15 +1,22 @@
 :root {
   color-scheme: light;
-  --color-canvas: #f7f6f2;
-  --color-surface: #fcfbf8;
-  --color-navy: #183b63;
-  --color-steel: #315c85;
-  --color-text: #26384a;
-  --color-muted: #687684;
-  --color-border: #e4e2dc;
-  --color-blue-soft: #eaf0f5;
-  --color-gold: #a47b3d;
-  --color-gold-soft: #f2ecdf;
+  --color-canvas: #F0EDE5;
+  --color-surface: #F8F7F3;
+  --color-navy: #1B2A3D;
+  --color-steel: #70414B;
+  --color-text: #5C1F2E;
+  --color-muted: #64666B;
+  --color-border: #D4D0C7;
+  --color-control-border: #8C877D;
+  --color-warm-hover: #E4E0D7;
+  --color-navy-hover: #111D2B;
+  --color-navy-soft: #E0E5EA;
+  --color-burgundy: #5C1F2E;
+  --color-on-accent: #FFFFFF;
+  --color-focus: #1B2A3D;
+  --color-sidebar-border: #79404E;
+  --color-sidebar-hover: #713B49;
+  --color-sidebar-muted: #D9D1C7;
 
   --font-body: "Aptos", "Segoe UI", sans-serif;
   --font-heading: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;

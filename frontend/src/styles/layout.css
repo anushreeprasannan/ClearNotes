@@ -19,7 +19,7 @@
   width: min(100%, 900px);
   margin: 0 auto;
   padding: 32px;
-  border: 1px solid #D6E5F1;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
 }
 
@@ -51,7 +51,7 @@
 
 .overview-activity-item h2 {
   margin: 0 0 8px;
-  color: var(--color-navy);
+  color: var(--color-burgundy);
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 500;
@@ -108,7 +108,7 @@
 
 .secondary-button:hover {
   color: var(--color-navy);
-  background: var(--color-blue-soft);
+  background: var(--color-warm-hover);
 }
 
 .placeholder-note {
@@ -127,7 +127,7 @@
   align-items: center;
   gap: 13px;
   padding: 15px 38px 15px 15px;
-  border: 1px solid #D6E5F1;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   color: var(--color-text);
   background: var(--color-surface);
@@ -152,7 +152,7 @@
 
 .welcome-copy .welcome-title {
   margin-bottom: 3px;
-  color: var(--color-navy);
+  color: var(--color-burgundy);
   font-weight: 600;
 }
 
@@ -176,7 +176,7 @@
 
 .welcome-close:hover {
   color: var(--color-navy);
-  background: var(--color-blue-soft);
+  background: var(--color-warm-hover);
 }
 
 @keyframes welcome-enter {

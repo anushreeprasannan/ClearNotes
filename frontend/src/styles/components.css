@@ -3,8 +3,9 @@
   flex-direction: column;
   min-height: 100vh;
   padding: 34px 18px 24px;
-  border-right: 1px solid var(--color-border);
-  background: var(--color-surface);
+  border-right: 1px solid var(--color-sidebar-border);
+  color: var(--color-sidebar-muted);
+  background: var(--color-burgundy);
 }
 
 .brand {
@@ -13,7 +14,7 @@
   gap: 12px;
   width: fit-content;
   margin: 0 8px 62px;
-  color: var(--color-navy);
+  color: var(--color-surface);
   text-decoration: none;
 }
 
@@ -41,6 +42,7 @@
 
 .sidebar-label {
   margin: 0 12px 12px;
+  color: var(--color-sidebar-muted);
 }
 
 .primary-navigation {
@@ -56,7 +58,7 @@
   padding: 9px 12px;
   border: 0;
   border-radius: 6px;
-  color: #526170;
+  color: var(--color-sidebar-muted);
   background: transparent;
   text-align: left;
   cursor: pointer;
@@ -64,13 +66,13 @@
 }
 
 .navigation-link:hover {
-  color: var(--color-navy);
-  background: #f2f3f2;
+  color: var(--color-surface);
+  background: var(--color-sidebar-hover);
 }
 
 .navigation-link.is-active {
   color: var(--color-navy);
-  background: var(--color-blue-soft);
+  background: var(--color-surface);
   font-weight: 600;
 }
 
@@ -78,13 +80,13 @@
   width: 7px;
   height: 7px;
   flex: 0 0 7px;
-  border: 1px solid #9aa9b6;
+  border: 1px solid var(--color-sidebar-muted);
   border-radius: 2px;
 }
 
 .navigation-link.is-active .navigation-mark {
-  border-color: var(--color-steel);
-  background: var(--color-steel);
+  border-color: var(--color-navy);
+  background: var(--color-navy);
 }
 
 .sidebar-footer {
@@ -93,7 +95,7 @@
   gap: 9px;
   margin: auto 8px 4px;
   padding-top: 24px;
-  color: var(--color-muted);
+  color: var(--color-sidebar-muted);
   font-size: 13px;
 }
 
@@ -101,7 +103,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #b39763;
+  background: var(--color-surface);
 }
 
 .page-header {
@@ -116,7 +118,7 @@
 .page-header h1 {
   max-width: 760px;
   margin: 0;
-  color: var(--color-navy);
+  color: var(--color-burgundy);
   font-family: var(--font-heading);
   font-size: clamp(38px, 5vw, 58px);
   font-weight: 400;
@@ -134,7 +136,7 @@
 
 .section-kicker {
   margin: 0 0 8px;
-  color: var(--color-gold);
+  color: var(--color-navy);
 }
 
 .overview-prompt {
@@ -157,7 +159,7 @@
   padding: 10px 16px;
   border: 1px solid var(--color-navy);
   border-radius: 5px;
-  color: #fff;
+  color: var(--color-on-accent);
   background: var(--color-navy);
   white-space: nowrap;
   cursor: pointer;
@@ -165,8 +167,8 @@
 }
 
 .primary-button:hover {
-  border-color: var(--color-steel);
-  background: var(--color-steel);
+  border-color: var(--color-navy-hover);
+  background: var(--color-navy-hover);
 }
 
 .primary-button span {
@@ -194,7 +196,7 @@
   width: min(100%, 520px);
   min-height: 46px;
   padding: 10px 14px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: 5px;
   color: var(--color-text);
   background: var(--color-surface);
@@ -206,7 +208,7 @@
 }
 
 .library-search:focus-visible {
-  border-color: var(--color-steel);
+  border-color: var(--color-navy);
 }
 
 .paper-list {
@@ -241,7 +243,7 @@
 
 .paper-row-button:focus-visible,
 .back-button:focus-visible {
-  outline: 2px solid var(--color-steel);
+  outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
 
@@ -255,7 +257,7 @@
 
 .paper-title {
   margin: 0;
-  color: var(--color-navy);
+  color: var(--color-burgundy);
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 500;
@@ -307,8 +309,8 @@
   margin: 0;
   padding: 11px 16px;
   border-radius: 7px;
-  color: #183B63;
-  background: #DCEAF5;
+  color: var(--color-navy);
+  background: var(--color-navy-soft);
   font-family: var(--font-heading);
   font-size: 19px;
   font-weight: 500;
@@ -319,7 +321,7 @@
   width: 19px;
   height: 19px;
   flex: 0 0 19px;
-  stroke: #183B63;
+  stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.7;
@@ -335,7 +337,7 @@
 .paper-section-divider {
   height: 1px;
   margin: 30px 0;
-  background: #d7e0e7;
+  background: var(--color-border);
 }
 
 .paper-meta {
@@ -365,7 +367,7 @@
 
 .library-empty h2 {
   margin: 0;
-  color: var(--color-navy);
+  color: var(--color-burgundy);
   font-family: var(--font-heading);
   font-size: 22px;
   font-weight: 500;
@@ -394,8 +396,8 @@
   place-items: center;
   margin-top: 30px;
   border-radius: 50%;
-  color: var(--color-steel);
-  background: var(--color-blue-soft);
+  color: var(--color-navy);
+  background: var(--color-navy-soft);
 }
 
 .clarity-mark svg {
@@ -421,7 +423,7 @@
 
 .clarity-capability::before {
   margin-right: 8px;
-  color: var(--color-gold);
+  color: var(--color-navy);
   content: '•';
 }
 
@@ -432,7 +434,7 @@
 
 .clarity-conversation h2 {
   margin: 0;
-  color: var(--color-navy);
+  color: var(--color-burgundy);
   font-family: var(--font-heading);
   font-size: 26px;
   font-weight: 400;
@@ -474,7 +476,7 @@
 
 .clarity-compose {
   padding: 16px;
-  border: 1px solid #D6E5F1;
+  border: 1px solid var(--color-control-border);
   border-radius: 8px;
   background: var(--color-surface);
 }
@@ -482,7 +484,7 @@
 .clarity-input-label {
   display: block;
   margin-bottom: 8px;
-  color: var(--color-navy);
+  color: var(--color-burgundy);
   font-size: 13px;
   font-weight: 600;
 }
@@ -506,7 +508,7 @@
 }
 
 .clarity-compose textarea:focus-visible {
-  outline: 2px solid #9bb5cb;
+  outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
 
@@ -527,7 +529,7 @@
 }
 
 .clarity-clear {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   color: var(--color-steel);
   background: transparent;
 }
@@ -537,8 +539,18 @@
   align-items: center;
   gap: 10px;
   border: 1px solid var(--color-navy);
-  color: #fff;
+  color: var(--color-on-accent);
   background: var(--color-navy);
+}
+
+.clarity-send:hover:not(:disabled) {
+  border-color: var(--color-navy-hover);
+  background: var(--color-navy-hover);
+}
+
+.sidebar button:focus-visible,
+.sidebar a:focus-visible {
+  outline-color: var(--color-surface);
 }
 
 .clarity-send:disabled {
