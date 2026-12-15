@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import { initializeGuestSession } from './api/guestSession.js'
+import { useState } from 'react'
 import AppShell from './components/AppShell.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import PageHeader from './components/PageHeader.jsx'
@@ -7,10 +6,12 @@ import OverviewPage from './pages/OverviewPage.jsx'
 import LibraryPage, { samplePapers } from './pages/LibraryPage.jsx'
 import PaperDetailsPage from './pages/PaperDetailsPage.jsx'
 import ClarityPage from './pages/ClarityPage.jsx'
+import WelcomePage from './pages/WelcomePage.jsx'
 import './styles/tokens.css'
 import './styles/global.css'
 import './styles/layout.css'
 import './styles/components.css'
+import './styles/welcome.css'
 
 const pages = [
   { id: 'overview', label: 'Overview' },
@@ -44,16 +45,11 @@ function readGuestActivity() {
 }
 
 function App() {
+  const [hasEnteredWorkspace, setHasEnteredWorkspace] = useState(false)
   const [activePage, setActivePage] = useState('overview')
   const [selectedPaper, setSelectedPaper] = useState(null)
   const [guestActivity, setGuestActivity] = useState(readGuestActivity)
   const selectedPage = pages.find((page) => page.id === activePage)
-
-  useEffect(() => {
-    initializeGuestSession().catch(() => {
-      console.warn('Guest session could not be initialized. ClearNotes will continue.')
-    })
-  }, [])
 
   function updateGuestActivity(updates) {
     const nextActivity = { ...guestActivity, ...updates }
@@ -76,6 +72,10 @@ function App() {
     const paper = samplePapers.find((item) => item.id === savedId)
     setSelectedPaper(paper || null)
     setActivePage('library')
+  }
+
+  if (!hasEnteredWorkspace) {
+    return <WelcomePage onContinue={() => setHasEnteredWorkspace(true)} />
   }
 
   return (

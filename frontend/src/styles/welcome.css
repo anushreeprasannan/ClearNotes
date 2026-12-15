@@ -1,0 +1,284 @@
+.welcome-page {
+  display: grid;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  background: var(--color-welcome-navy);
+}
+
+.welcome-panel {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4.2vh, 56px) clamp(28px, 5vw, 72px);
+  color: var(--color-welcome-sand);
+  background: var(--color-welcome-navy);
+}
+
+.welcome-content {
+  width: min(100%, 470px);
+}
+
+.welcome-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(20px, 4.5vh, 52px);
+  color: var(--color-welcome-sand);
+}
+
+.welcome-monogram {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--color-welcome-gold);
+  border-radius: 50%;
+  color: var(--color-welcome-burgundy);
+  background: var(--color-welcome-sand);
+  font-family: var(--font-heading);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.welcome-brand-name {
+  font-family: var(--font-heading);
+  font-size: clamp(27px, 3vw, 34px);
+  letter-spacing: -0.035em;
+}
+
+.welcome-eyebrow {
+  margin: 0 0 clamp(10px, 1.8vh, 16px);
+  color: var(--color-welcome-gold);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.welcome-content h1 {
+  max-width: 450px;
+  margin: 0;
+  color: var(--color-welcome-sand);
+  font-family: var(--font-heading);
+  font-size: clamp(38px, 4.8vw, 60px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.welcome-description {
+  max-width: 410px;
+  margin: clamp(14px, 2.2vh, 22px) 0 0;
+  color: var(--color-welcome-sand);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.welcome-actions {
+  display: grid;
+  max-width: 360px;
+  gap: 13px;
+  margin-top: clamp(18px, 3vh, 30px);
+}
+
+.welcome-guest-button,
+.welcome-signin-button {
+  display: inline-flex;
+  min-height: clamp(48px, 7vh, 54px);
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.welcome-signin-button {
+  border: 1px solid var(--color-welcome-gold);
+  color: var(--color-welcome-navy);
+  background: var(--color-welcome-gold);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.welcome-signin-button:hover {
+  border-color: var(--color-welcome-sand);
+  background: var(--color-welcome-sand);
+}
+
+.welcome-guest-button {
+  border: 1px solid var(--color-welcome-sand);
+  color: var(--color-welcome-sand);
+  background: transparent;
+}
+
+.welcome-guest-button:hover:not(:disabled) {
+  color: var(--color-welcome-navy);
+  background: var(--color-welcome-sand);
+}
+
+.welcome-guest-button:disabled {
+  cursor: progress;
+  opacity: 0.78;
+}
+
+.welcome-signup {
+  margin: clamp(16px, 2.5vh, 22px) 0 0;
+  color: var(--color-welcome-sand);
+  font-size: 14px;
+}
+
+.welcome-signup-link {
+  padding: 0;
+  border: 0;
+  color: var(--color-welcome-gold);
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-welcome-brown);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.welcome-signup-link:hover {
+  color: var(--color-welcome-sand);
+}
+
+.welcome-expiry-notice {
+  max-width: 420px;
+  margin: 12px 0 0;
+  color: var(--color-welcome-sand);
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.82;
+}
+
+.welcome-message {
+  min-height: 24px;
+  margin: 12px 0 0;
+  color: var(--color-welcome-sand);
+  font-size: 14px;
+}
+
+.welcome-message-error {
+  color: var(--color-welcome-sand);
+}
+
+.welcome-message-notice {
+  color: var(--color-welcome-gold);
+}
+
+.welcome-image-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.welcome-research-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.welcome-page button:focus-visible {
+  outline: 3px solid var(--color-welcome-sand);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .welcome-page {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .welcome-panel {
+    min-height: auto;
+    padding: clamp(36px, 9vw, 64px) clamp(24px, 8vw, 56px);
+  }
+
+  .welcome-brand {
+    margin-bottom: clamp(32px, 7vh, 52px);
+  }
+
+  .welcome-content h1 {
+    font-size: clamp(42px, 10vw, 58px);
+  }
+
+  .welcome-image-panel {
+    min-height: 340px;
+    height: min(54vh, 560px);
+  }
+}
+
+@media (max-height: 560px) and (min-width: 761px) {
+  .welcome-page {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .welcome-panel,
+  .welcome-image-panel {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .welcome-panel {
+    padding-block: 18px;
+  }
+
+  .welcome-brand {
+    margin-bottom: 16px;
+  }
+
+  .welcome-content h1 {
+    font-size: clamp(34px, 7vh, 42px);
+  }
+
+  .welcome-description {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .welcome-actions {
+    margin-top: 16px;
+  }
+
+  .welcome-signup {
+    margin-top: 14px;
+  }
+
+  .welcome-message {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  .welcome-panel {
+    padding: 32px 22px 40px;
+  }
+
+  .welcome-brand {
+    margin-bottom: 42px;
+  }
+
+  .welcome-actions {
+    max-width: none;
+  }
+
+  .welcome-image-panel {
+    min-height: 300px;
+  }
+}
