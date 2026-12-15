@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { initializeGuestSession } from './api/guestSession.js'
 import AppShell from './components/AppShell.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import PageHeader from './components/PageHeader.jsx'
@@ -47,6 +48,12 @@ function App() {
   const [selectedPaper, setSelectedPaper] = useState(null)
   const [guestActivity, setGuestActivity] = useState(readGuestActivity)
   const selectedPage = pages.find((page) => page.id === activePage)
+
+  useEffect(() => {
+    initializeGuestSession().catch(() => {
+      console.warn('Guest session could not be initialized. ClearNotes will continue.')
+    })
+  }, [])
 
   function updateGuestActivity(updates) {
     const nextActivity = { ...guestActivity, ...updates }
